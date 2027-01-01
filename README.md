@@ -1,10 +1,8 @@
-# Porter
+# Because
 
-**Your team keeps losing its train of thought.** Porter remembers what your team decided, who decided it and why, so people can ask their own AI agent instead of interrupting someone.
+**Your team keeps losing its train of thought.** Because remembers what your team decided, who decided it and why, so people can ask their own AI agent instead of interrupting someone.
 
-[![Porter landing page](preview.jpg)](https://apassie.github.io/porter/)
-
-**[See the page](https://apassie.github.io/porter/)**
+![Because landing page](preview.jpg)
 
 ## The problem
 
