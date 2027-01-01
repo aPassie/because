@@ -1,0 +1,80 @@
+---
+import { Font, getImage } from "astro:assets";
+import { NAME, QA } from "../site";
+import wideStill from "../assets/still-wide.png";
+import tallStill from "../assets/still-tall.png";
+import card from "../assets/card.jpg";
+import "../styles/main.css";
+
+const both = async (src: ImageMetadata, width: number) => ({ avif: await getImage({ src, width, format: "avif", quality: 42 }), webp: await getImage({ src, width, format: "webp", quality: 55 }) });
+const [wide, tall] = await Promise.all([both(wideStill, 1600), both(tallStill, 860)]);
+const title = "Your team keeps losing its train of thought";
+const about = `${NAME} remembers what your team decided, who decided it and why. Ask your own AI agent instead of interrupting someone. In development.`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{NAME}: keep your team’s train of thought</title>
+<meta name="description" content={about} />
+<meta name="theme-color" content="#00AEBB" />
+<link rel="canonical" href={Astro.site} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={NAME} />
+<meta property="og:url" content={Astro.site} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={about} />
+<meta property="og:image" content={new URL(card.src, Astro.site)} />
+<meta property="og:image:width" content={card.width} />
+<meta property="og:image:height" content={card.height} />
+<meta property="og:image:alt" content="Arun, a senior engineer on a train, grips his head while colleagues ask him questions" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23031211'/%3E%3Cpath d='M4 21V13a6 6 0 0 1 6-6h18v14z' fill='%23e8e4d3'/%3E%3Ccircle cx='10' cy='23' r='4' fill='%2300aebb'/%3E%3Ccircle cx='23' cy='23' r='4' fill='%2300aebb'/%3E%3C/svg%3E" />
+<Font cssVariable="--font-deco" preload />
+<Font cssVariable="--font-text" preload={[{ weight: "400" }]} />
+</head>
+<body>
+<picture class="poster" aria-hidden="true">
+  <source media="(max-width: 899px)" type="image/avif" srcset={tall.avif.src} />
+  <source media="(max-width: 899px)" type="image/webp" srcset={tall.webp.src} />
+  <source type="image/avif" srcset={wide.avif.src} />
+  <img src={wide.webp.src} alt="" width="1600" height="1000" fetchpriority="high" decoding="async" />
+</picture>
+<canvas id="world" aria-hidden="true"></canvas>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="gone" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<main>
+<section id="top" class="low" data-act="hero"><p class="plate">{NAME}</p><button id="motion">Stop the train</button><div class="copy">
+  <h1>Your team keeps losing its <b id="thought">train of thought</b></h1>
+  <p>One quick question, and everything Arun was holding is gone. That’s why we’re building {NAME}.</p>
+  <button id="lever" role="switch" aria-checked="false" aria-label={`With ${NAME}`}><span>Without</span><i><b></b></i><span>With {NAME}</span></button></div>
+  <p class="sr">Arun, a senior engineer, sits in a train carriage gripping his head. Long trains of thought run out of it. Four colleagues in the windows behind him each ask a question, and the trains go dark.</p></section>
+<section data-act="wait"><div class="copy"><h2>The one who asks loses it too</h2><p>Ben can wait, or he can guess. Either way, his own work slips away.</p></div></section>
+<section data-act="asleep"><div class="copy"><h2>Some reasons live in one head</h2><p>Arun changed it at 1 am and told nobody. Everyone can see the change. Only he knows why.</p></div></section>
+<section id="ask" class="low" data-act="ask"><div class="copy"><h2>Ask your agent, not Arun</h2><p>{NAME} saves what was decided, who decided it and why.</p>
+  <div class="row" role="group" aria-label="Who is asking">{QA.map((x, i) => <button class="tk" data-ask={i} aria-pressed={i === 0 ? "true" : "false"}>{x.who}</button>)}</div>
+  <p class="slip" id="qa" aria-live="polite"><small>{QA[0].q}</small><strong>{QA[0].a}</strong><span>{QA[0].more}</span></p></div></section>
+<section data-act="back"><div class="copy"><h2>“Where was&nbsp;I?” Right here</h2><p>Pulled away anyway? Ask, and your thoughts come back in order.</p></div></section>
+<section id="skills" class="low" data-act="skill"><div class="copy"><h2>Borrow what a teammate worked out</h2><p>Mei taught her agent to deploy to staging. Add her skill, and Priya’s agent can do it too.</p><button class="tk big" id="skill" aria-pressed="false">Add Mei’s skill</button></div></section>
+<section data-act="doc"><div class="copy"><h2>Big changes write their own doc</h2><p>Your agent writes it in Notion. You approve it, then share the link.</p></div></section>
+<section id="privacy" data-act="privacy" class="tall"><div class="copy"><h2>Your chats stay yours</h2><p>Your team sees what was decided, who decided it and why. Never the full chat.</p>
+  <dl>
+    <div><dt>Nobody gave a reason?</dt><dd>It says “I don’t know why” and never makes one up.</dd></div>
+    <div><dt>Is a skill safe to add?</dt><dd>You see what it can read and run before you say yes.</dd></div>
+    <div><dt>Want something gone?</dt><dd>Delete anything it saved about you, at any time.</dd></div>
+    <div><dt>Which tools?</dt><dd>Claude Code first. Codex, Cursor and chat assistants next.</dd></div>
+  </dl></div></section>
+<section id="hosting" class="low" data-act="host"><div class="copy"><h2>Your server, or ours</h2>
+  <dl>
+    <div><dt>Host it yourself</dt><dd>Everything it remembers stays on your own machines.</dd></div>
+    <div><dt>Let us host it</dt><dd>Nothing to run, for a small monthly fee. We’ll publish the price before launch.</dd></div>
+  </dl>
+  <p>Add one MCP server and one rule, then work as usual.</p><button class="tk big" id="copy">Copy the rule</button><span class="sr" id="rule">When we decide something, save what changed, who decided it and why. When someone asks why, check {NAME} first.</span></div></section>
+<section id="progress" class="low" data-act="join"><div class="copy"><h2>Boarding soon</h2>
+  <p>{NAME} is in development. This page is the first part that’s ready. The product is next.</p>
+  <p class="foot">The people and answers on this page are examples. Character models: Microsoft Rocketbox.</p></div></section>
+</main>
+<nav id="train" aria-label="Main"><div><a class="engine" href="#top">{NAME}</a><a href="#ask">Ask</a><a href="#skills">Skills</a><a href="#privacy">Privacy</a><a href="#hosting">Hosting</a><a href="#progress">Progress</a></div></nav>
+<script src="../scripts/main.ts"></script>
+</body>
+</html>
